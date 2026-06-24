@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Навигатор договоров</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-title"><span class="brand-mark">Д</span><span>Навигатор договоров</span></div><div class="source-meta" id="sourceMeta">Подготовка данных…</div></div>
+  <div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="globalSearch" type="search" placeholder="Поиск по номеру, предмету, контрагенту, подразделению…" autocomplete="off"><button class="clear-search hidden" id="clearSearch" title="Очистить">×</button></div>
+  <div class="top-actions">
+    <button class="btn" id="loadFileBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="wide-label">Загрузить Excel</span></button>
+    <div class="menu-wrap"><button class="btn btn-primary" id="exportBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span id="exportBtnLabel">Выгрузить выборку</span><span>⌄</span></button>
+      <div class="dropdown hidden" id="exportMenu"><div class="dropdown-title">Excel-выгрузка</div>
+        <button data-export="filtered-register"><span><strong>Реестр текущей выборки</strong><small id="exportFilteredHint">Все найденные записи</small></span><span>→</span></button>
+        <button data-export="filtered-worklist"><span><strong>Список на отработку</strong><small>Добавит поля для исполнителей и комментариев</small></span><span>→</span></button>
+        <button data-export="selected-register" id="exportSelectedBtn"><span><strong>Только отмеченные записи</strong><small id="exportSelectedHint">Нет отмеченных записей</small></span><span>→</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="filters" id="filtersPanel">
+    <div class="filter-head"><div class="filter-title-row"><div class="filter-title">Фильтры</div><button class="reset-link" id="resetFiltersTop">Сбросить</button></div><div class="all-contracts" id="allContractsBtn"><strong>Все договоры</strong><span class="count-pill" id="allCount">0</span></div></div>
+    <div class="active-filters"><div class="active-title"><span>Активные условия</span><span id="filteredCountSmall">0</span></div><div class="chips" id="activeChips"></div><div class="no-filters" id="noFiltersText">Фильтры не применены</div></div>
+    <details class="filter-section" open><summary>Период</summary><div class="filter-body">
+      <label class="field-label" for="dateMode">Дата для отбора</label><select class="control-select" id="dateMode"><option value="date">Дата регистрации</option><option value="start">Начало обязательств</option><option value="end">Окончание обязательств</option><option value="activePeriod">Обязательство действует в периоде</option></select>
+      <div class="quick-dates" id="quickDates"><button class="quick-date active" data-preset="all">Весь период</button><button class="quick-date" data-preset="90d">90 дней</button><button class="quick-date" data-preset="180d">180 дней</button><button class="quick-date" data-preset="12m">12 месяцев</button><button class="quick-date" data-preset="24m">24 месяца</button><button class="quick-date" data-preset="year">Текущий год</button></div>
+      <div class="range-row"><div class="range-field"><label for="dateFrom">С</label><input class="control" id="dateFrom" type="date"></div><div class="range-field"><label for="dateTo">По</label><input class="control" id="dateTo" type="date"></div></div>
+    </div></details>
+    <div id="facetSections"></div>
+    <details class="filter-section"><summary>Сумма и валюта</summary><div class="filter-body">
+      <div class="range-row" style="margin-top:0"><div class="range-field"><label for="amountMin">Сумма от</label><input class="control" id="amountMin" inputmode="decimal" placeholder="0"></div><div class="range-field"><label for="amountMax">Сумма до</label><input class="control" id="amountMax" inputmode="decimal" placeholder="Без ограничения"></div></div>
+      <div class="filter-note" id="amountNote" style="margin-top:8px"></div><div id="currencyFacet" style="margin-top:8px"></div>
+    </div></details>
+    <details class="filter-section"><summary>Состояние обязательств</summary><div class="filter-body check-grid" id="obligationChecks"></div></details>
+    <details class="filter-section" open><summary>Качество данных</summary><div class="filter-body check-grid" id="qualityChecks"></div></details>
+    <div class="filters-footer"><button class="btn" id="resetFiltersBottom">Сбросить все фильтры</button></div>
+  </aside>
+  <section class="right-workspace" id="rightWorkspace">
+    <section class="pane list-pane">
+      <div class="list-toolbar"><div class="list-heading"><div class="list-title"><span id="listTitle">Все договоры</span><span class="count-pill" id="listCount">0</span></div><div class="list-subtitle" id="listSubtitle">Выберите строку, чтобы открыть карточку</div></div>
+        <div class="list-actions"><button class="btn btn-soft btn-small" id="openSelectedTezis" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>Открыть в Тезис</button>
+          <select class="compact-select" id="sortSelect"><option value="source">Исходный порядок</option><option value="dateDesc">Сначала новые</option><option value="dateAsc">Сначала старые</option><option value="endAsc">Ближайшее окончание</option><option value="amountDesc">Сумма: по убыванию</option><option value="amountAsc">Сумма: по возрастанию</option><option value="regAsc">Номер договора</option></select>
+          <div class="menu-wrap"><button class="btn btn-small" id="columnsBtn">Столбцы <span>⌄</span></button><div class="dropdown column-menu hidden" id="columnsMenu"><div class="column-menu-head"><button data-columns="all">Показать все</button><button data-columns="main">Только основные</button></div><div class="column-list" id="columnList"></div></div></div>
+        </div>
+      </div>
+      <div class="table-shell" id="tableShell"><table class="contract-table"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+      <div class="table-footer"><div id="selectionInfo">Отмечено: 0</div><div class="pager"><span>Строк на странице</span><select class="compact-select" id="pageSize" style="height:28px;padding-right:24px"><option>50</option><option selected>100</option><option>250</option><option>500</option></select><button id="pageFirst">«</button><button id="pagePrev">‹</button><span id="pageInfo" style="min-width:90px;text-align:center">1 / 1</span><button id="pageNext">›</button><button id="pageLast">»</button></div></div>
+    </section>
+    <div class="splitter" id="splitter" title="Перетащите границу"></div>
+    <section class="pane detail-pane" id="detailPane"></section>
+  </section>
+</main>
+</div>
+<input type="file" id="fileInput" accept=".xlsx,.xlsm,.xls" hidden>
+<div class="loading-overlay hidden" id="loadingOverlay"><div class="loading-card"><div class="spinner"></div><div class="loading-title" id="loadingTitle">Обработка данных</div><div class="loading-text" id="loadingText">Подготовка…</div></div></div>
+<div class="drop-overlay hidden" id="dropOverlay"><div class="drop-card"><strong>Перетащите Excel-файл сюда</strong><span>Данные из нового файла заменят текущий реестр</span></div></div>
+<div class="toast-stack" id="toastStack"></div>
+<div class="mobile-warning"><div><strong>Для работы с реестром нужен экран компьютера или планшета в альбомной ориентации.</strong><p>Откройте HTML-файл на экране шире 820 пикселей.</p></div></div>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

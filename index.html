@@ -63,8 +63,22 @@
 <div class="toast-stack" id="toastStack"></div>
 <div class="mobile-warning"><div><strong>Для работы с реестром нужен экран компьютера или планшета в альбомной ориентации.</strong><p>Откройте HTML-файл на экране шире 820 пикселей.</p></div></div>
 
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="auth-title">Навигатор договоров</div>
+    <p class="auth-text">Введите пароль для доступа к реестру</p>
+    <form id="authForm">
+      <input class="control auth-input" id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      <p class="auth-error hidden" id="authError">Неверный пароль. Попробуйте ещё раз.</p>
+      <button class="btn btn-primary auth-submit" type="submit">Войти</button>
+    </form>
+  </div>
+</div>
+
 <script src="vendor/exceljs.min.js"></script>
 <script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,100 @@
+// «Память» приложения и ссылки на элементы страницы.
+App.$ = function (id) {
+  return document.getElementById(id);
+};
+
+// ЗАМЕТКА ДЛЯ ОБУЧЕНИЯ: state хранит все данные и настройки интерфейса.
+App.state = {
+  fileName: "",
+  sheetName: "",
+  headers: [],
+  meta: [],
+  byCanon: {},
+  records: [],
+  filtered: [],
+  sourceVersion: 0,
+  search: "",
+  facets: {},
+  facetSearch: {},
+  facetExpanded: {},
+  dateMode: "date",
+  dateFrom: "",
+  dateTo: "",
+  datePreset: "all",
+  amountMin: "",
+  amountMax: "",
+  obligation: new Set(),
+  quality: new Set(),
+  sort: "source",
+  page: 1,
+  pageSize: 100,
+  selectedKey: null,
+  checked: new Set(),
+  visibleHeaders: new Set(),
+};
+
+App.FACETS.forEach(function (facet) {
+  App.state.facets[facet.key] = new Set();
+  App.state.facetSearch[facet.key] = "";
+  App.state.facetExpanded[facet.key] = false;
+});
+App.state.facets.currency = new Set();
+
+// Кэш DOM-элементов — чтобы не искать их при каждом клике
+App.E = {
+  sourceMeta: App.$("sourceMeta"),
+  globalSearch: App.$("globalSearch"),
+  clearSearch: App.$("clearSearch"),
+  loadFileBtn: App.$("loadFileBtn"),
+  fileInput: App.$("fileInput"),
+  exportBtn: App.$("exportBtn"),
+  exportBtnLabel: App.$("exportBtnLabel"),
+  exportMenu: App.$("exportMenu"),
+  exportFilteredHint: App.$("exportFilteredHint"),
+  exportSelectedBtn: App.$("exportSelectedBtn"),
+  exportSelectedHint: App.$("exportSelectedHint"),
+  filtersPanel: App.$("filtersPanel"),
+  allContractsBtn: App.$("allContractsBtn"),
+  allCount: App.$("allCount"),
+  filteredCountSmall: App.$("filteredCountSmall"),
+  activeChips: App.$("activeChips"),
+  noFiltersText: App.$("noFiltersText"),
+  resetTop: App.$("resetFiltersTop"),
+  resetBottom: App.$("resetFiltersBottom"),
+  dateMode: App.$("dateMode"),
+  quickDates: App.$("quickDates"),
+  dateFrom: App.$("dateFrom"),
+  dateTo: App.$("dateTo"),
+  facetSections: App.$("facetSections"),
+  amountMin: App.$("amountMin"),
+  amountMax: App.$("amountMax"),
+  amountNote: App.$("amountNote"),
+  currencyFacet: App.$("currencyFacet"),
+  obligationChecks: App.$("obligationChecks"),
+  qualityChecks: App.$("qualityChecks"),
+  listTitle: App.$("listTitle"),
+  listCount: App.$("listCount"),
+  listSubtitle: App.$("listSubtitle"),
+  openSelectedTezis: App.$("openSelectedTezis"),
+  sortSelect: App.$("sortSelect"),
+  columnsBtn: App.$("columnsBtn"),
+  columnsMenu: App.$("columnsMenu"),
+  columnList: App.$("columnList"),
+  tableHead: App.$("tableHead"),
+  tableBody: App.$("tableBody"),
+  selectionInfo: App.$("selectionInfo"),
+  pageSize: App.$("pageSize"),
+  pageFirst: App.$("pageFirst"),
+  pagePrev: App.$("pagePrev"),
+  pageInfo: App.$("pageInfo"),
+  pageNext: App.$("pageNext"),
+  pageLast: App.$("pageLast"),
+  detailPane: App.$("detailPane"),
+  rightWorkspace: App.$("rightWorkspace"),
+  splitter: App.$("splitter"),
+  loadingOverlay: App.$("loadingOverlay"),
+  loadingTitle: App.$("loadingTitle"),
+  loadingText: App.$("loadingText"),
+  dropOverlay: App.$("dropOverlay"),
+  toastStack: App.$("toastStack"),
+};
